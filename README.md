@@ -100,6 +100,21 @@ curl -u admin:adminPassword -sS -X POST "http://localhost:8080/api/v1/journal-en
   }'
 ```
 
+### Error case: unbalanced journal entry
+This should return `400 Bad Request`.
+```bash
+curl -u admin:adminPassword -sS -X POST "http://localhost:8080/api/v1/journal-entries" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "idempotencyKey": "je-error-unbalanced-001",
+    "description": "Intentional unbalanced entry",
+    "entries": [
+      {"accountCode": "1111", "debit": 100.00, "credit": 0.00},
+      {"accountCode": "1200", "debit": 0.00, "credit": 50.00}
+    ]
+  }'
+```
+
 ### 4. Create + disburse a loan
 ```bash
 curl -u admin:adminPassword -sS -X POST "http://localhost:8080/api/v1/loans" \
@@ -113,7 +128,7 @@ curl -u admin:adminPassword -sS -X POST "http://localhost:8080/api/v1/loans" \
     "dueDate": "2026-02-12"
   }'
 
-curl -u admin:adminPassword -sS -X POST "http://localhost:8080/api/v1/loans/1/disburse" \
+curl -u admin:adminPassword -sS -X POST "http://localhost:8080/api/v1/loans/<LOAN_ID>/disburse" \
   -H "Content-Type: application/json" \
   -d '{
     "idempotencyKey": "disbursement-LOAN-001",
