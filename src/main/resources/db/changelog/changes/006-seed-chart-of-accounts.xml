@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-seed-chart-of-accounts" author="ledger">
+        
+        <insert tableName="accounts">
+            <column name="code" value="1000"/>
+            <column name="name" value="Assets"/>
+            <column name="account_type" value="ASSET"/>
+            <column name="currency" value="KES"/>
+            <column name="depth" valueNumeric="0"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="1100"/>
+            <column name="name" value="Current Assets"/>
+            <column name="account_type" value="ASSET"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '1000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="1110"/>
+            <column name="name" value="Cash"/>
+            <column name="account_type" value="ASSET"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '1100')"/>
+            <column name="depth" valueNumeric="2"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="1111"/>
+            <column name="name" value="M-Pesa Cash Account"/>
+            <column name="account_type" value="ASSET"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '1110')"/>
+            <column name="depth" valueNumeric="3"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="1200"/>
+            <column name="name" value="Loans Receivable"/>
+            <column name="account_type" value="ASSET"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '1100')"/>
+            <column name="depth" valueNumeric="2"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="1300"/>
+            <column name="name" value="Fees Receivable"/>
+            <column name="account_type" value="ASSET"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '1100')"/>
+            <column name="depth" valueNumeric="2"/>
+        </insert>
+
+        <insert tableName="accounts">
+            <column name="code" value="2000"/>
+            <column name="name" value="Liabilities"/>
+            <column name="account_type" value="LIABILITY"/>
+            <column name="currency" value="KES"/>
+            <column name="depth" valueNumeric="0"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="2100"/>
+            <column name="name" value="Lender Capital"/>
+            <column name="account_type" value="LIABILITY"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '2000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="accounts">
+            <column name="code" value="3000"/>
+            <column name="name" value="Equity"/>
+            <column name="account_type" value="EQUITY"/>
+            <column name="currency" value="KES"/>
+            <column name="depth" valueNumeric="0"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="3100"/>
+            <column name="name" value="Retained Earnings"/>
+            <column name="account_type" value="EQUITY"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '3000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="accounts">
+            <column name="code" value="4000"/>
+            <column name="name" value="Income"/>
+            <column name="account_type" value="INCOME"/>
+            <column name="currency" value="KES"/>
+            <column name="depth" valueNumeric="0"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="4100"/>
+            <column name="name" value="Interest Income"/>
+            <column name="account_type" value="INCOME"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '4000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="4200"/>
+            <column name="name" value="Fee Income"/>
+            <column name="account_type" value="INCOME"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '4000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="accounts">
+            <column name="code" value="5000"/>
+            <column name="name" value="Expenses"/>
+            <column name="account_type" value="EXPENSE"/>
+            <column name="currency" value="KES"/>
+            <column name="depth" valueNumeric="0"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="5100"/>
+            <column name="name" value="Bad Debt Expense"/>
+            <column name="account_type" value="EXPENSE"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '5000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+        
+        <insert tableName="accounts">
+            <column name="code" value="5200"/>
+            <column name="name" value="Operating Expenses"/>
+            <column name="account_type" value="EXPENSE"/>
+            <column name="currency" value="KES"/>
+            <column name="parent_id" valueComputed="(SELECT id FROM accounts WHERE code = '5000')"/>
+            <column name="depth" valueNumeric="1"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>

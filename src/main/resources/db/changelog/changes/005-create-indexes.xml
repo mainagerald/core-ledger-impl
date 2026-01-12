@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005-create-indexes" author="ledger">
+        
+        <createIndex tableName="accounts" indexName="idx_accounts_code">
+            <column name="code"/>
+        </createIndex>
+        
+        <createIndex tableName="accounts" indexName="idx_accounts_parent_id">
+            <column name="parent_id"/>
+        </createIndex>
+        
+        <createIndex tableName="accounts" indexName="idx_accounts_type">
+            <column name="account_type"/>
+        </createIndex>
+
+        <createIndex tableName="journal_entries" indexName="idx_journal_entries_idempotency_key">
+            <column name="idempotency_key"/>
+        </createIndex>
+        
+        <createIndex tableName="journal_entries" indexName="idx_journal_entries_posted_at">
+            <column name="posted_at"/>
+        </createIndex>
+        
+        <createIndex tableName="journal_entries" indexName="idx_journal_entries_status">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex tableName="ledger_lines" indexName="idx_ledger_lines_account_id">
+            <column name="account_id"/>
+        </createIndex>
+        
+        <createIndex tableName="ledger_lines" indexName="idx_ledger_lines_journal_entry_id">
+            <column name="journal_entry_id"/>
+        </createIndex>
+        
+        <createIndex tableName="ledger_lines" indexName="idx_ledger_lines_account_created">
+            <column name="account_id"/>
+            <column name="created_at"/>
+        </createIndex>
+
+        <createIndex tableName="loans" indexName="idx_loans_loan_number">
+            <column name="loan_number"/>
+        </createIndex>
+        
+        <createIndex tableName="loans" indexName="idx_loans_borrower_id">
+            <column name="borrower_id"/>
+        </createIndex>
+        
+        <createIndex tableName="loans" indexName="idx_loans_status">
+            <column name="status"/>
+        </createIndex>
+        
+        <createIndex tableName="loans" indexName="idx_loans_due_date_status">
+            <column name="due_date"/>
+            <column name="status"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>

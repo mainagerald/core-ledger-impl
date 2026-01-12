@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="008-create-account-balance-snapshots-table" author="system">
+        <createTable tableName="account_balance_snapshots">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="balance" type="DECIMAL(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="snapshot_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="account_balance_snapshots"
+                baseColumnNames="account_id"
+                constraintName="fk_balance_snapshots_account"
+                referencedTableName="accounts"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <createIndex indexName="idx_balance_snapshots_account_date"
+                     tableName="account_balance_snapshots"
+                     unique="true">
+            <column name="account_id"/>
+            <column name="snapshot_date"/>
+        </createIndex>
+
+        <createIndex indexName="idx_balance_snapshots_date"
+                     tableName="account_balance_snapshots">
+            <column name="snapshot_date"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

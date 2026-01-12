@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-journal-entries-table" author="ledger">
+        <createTable tableName="journal_entries">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="idempotency_key" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="description" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency" type="VARCHAR(3)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(20)" defaultValue="POSTED">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reversed_by_id" type="BIGINT">
+                <constraints nullable="true" foreignKeyName="fk_journal_entries_reversed_by" references="journal_entries(id)"/>
+            </column>
+            <column name="reverses_id" type="BIGINT">
+                <constraints nullable="true" foreignKeyName="fk_journal_entries_reverses" references="journal_entries(id)"/>
+            </column>
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="posted_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+ 
+        <sql><![CDATA[
+            ALTER TABLE journal_entries
+                ADD CONSTRAINT chk_journal_status
+                CHECK (status IN ('POSTED', 'REVERSED'));
+        ]]></sql>
+    </changeSet>
+
+</databaseChangeLog>
